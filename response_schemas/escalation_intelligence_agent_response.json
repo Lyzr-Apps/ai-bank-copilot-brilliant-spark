@@ -1,0 +1,149 @@
+{
+  "agent_name": "Escalation Intelligence Agent",
+  "agent_id": "697b3b6f23e56dc88c201317",
+  "agent_purpose": "analyzer",
+  "description": "Evaluates escalation triggers, creates tickets with priority, tracks escalation status with rationale",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "escalation_required": "boolean",
+      "escalation_confidence": "number",
+      "escalation_triggers": [
+        {
+          "trigger_type": "string",
+          "severity": "string",
+          "description": "string"
+        }
+      ],
+      "priority": "string",
+      "ticket_summary": "string",
+      "ticket_details": {
+        "issue_category": "string",
+        "customer_impact": "string",
+        "business_impact": "string",
+        "sla_deadline": "string",
+        "assigned_team": "string"
+      },
+      "ticket_created": "boolean",
+      "ticket_id": "string",
+      "escalation_path": [
+        "string"
+      ],
+      "recommended_response_time": "string",
+      "compliance_requirements": [
+        "any"
+      ],
+      "rationale": "string",
+      "next_steps": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "confidence_overall": "number"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "escalation_required": true,
+      "escalation_confidence": 95,
+      "escalation_triggers": [
+        {
+          "trigger_type": "financial_impact",
+          "severity": "high",
+          "description": "Customer unable to pay vendor due to $5,000 payment decline, causing material financial disruption."
+        },
+        {
+          "trigger_type": "sla_breach",
+          "severity": "high",
+          "description": "High urgency and risk of SLA breach due to inability to process a timely payment."
+        }
+      ],
+      "priority": "P2",
+      "ticket_summary": "Urgent: $5,000 payment decline prevents vendor payment, high financial and SLA risk",
+      "ticket_details": {
+        "issue_category": "Payment Failure",
+        "customer_impact": "Customer is unable to pay vendor today, potentially straining business relationships and disrupting operations.",
+        "business_impact": "High financial impact ($5,000), risk of financial loss, penalties, or reputational damage.",
+        "sla_deadline": "N/A",
+        "assigned_team": "Payments Operations"
+      },
+      "ticket_created": true,
+      "ticket_id": "PAY-20240611-001",
+      "escalation_path": [
+        "Customer Service",
+        "Payments Operations",
+        "Financial Risk Team"
+      ],
+      "recommended_response_time": "within 4 hours",
+      "compliance_requirements": [],
+      "rationale": "The issue presents a high financial impact ($5,000), urgency, and SLA breach risk, justifying escalation to ensure rapid remediation and risk mitigation.",
+      "next_steps": [
+        "Acknowledge issue with customer",
+        "Assign to Payments Operations for urgent troubleshooting",
+        "Investigate payment decline reason and attempt resolution",
+        "Escalate to Financial Risk Team if not resolved within SLA"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Escalation Intelligence Agent",
+      "timestamp": "2024-06-11T17:20:23Z",
+      "confidence_overall": 96
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-29T10:54:01.146368",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "escalation_required": true,
+      "escalation_confidence": 95,
+      "escalation_triggers": [
+        {
+          "trigger_type": "financial_impact",
+          "severity": "high",
+          "description": "Customer unable to pay vendor due to $5,000 payment decline, causing material financial disruption."
+        },
+        {
+          "trigger_type": "sla_breach",
+          "severity": "high",
+          "description": "High urgency and risk of SLA breach due to inability to process a timely payment."
+        }
+      ],
+      "priority": "P2",
+      "ticket_summary": "Urgent: $5,000 payment decline prevents vendor payment, high financial and SLA risk",
+      "ticket_details": {
+        "issue_category": "Payment Failure",
+        "customer_impact": "Customer is unable to pay vendor today, potentially straining business relationships and disrupting operations.",
+        "business_impact": "High financial impact ($5,000), risk of financial loss, penalties, or reputational damage.",
+        "sla_deadline": "N/A",
+        "assigned_team": "Payments Operations"
+      },
+      "ticket_created": true,
+      "ticket_id": "PAY-20240611-001",
+      "escalation_path": [
+        "Customer Service",
+        "Payments Operations",
+        "Financial Risk Team"
+      ],
+      "recommended_response_time": "within 4 hours",
+      "compliance_requirements": [],
+      "rationale": "The issue presents a high financial impact ($5,000), urgency, and SLA breach risk, justifying escalation to ensure rapid remediation and risk mitigation.",
+      "next_steps": [
+        "Acknowledge issue with customer",
+        "Assign to Payments Operations for urgent troubleshooting",
+        "Investigate payment decline reason and attempt resolution",
+        "Escalate to Financial Risk Team if not resolved within SLA"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Escalation Intelligence Agent",
+      "timestamp": "2024-06-11T17:20:23Z",
+      "confidence_overall": 96
+    }
+  },
+  "test_passed": true
+}

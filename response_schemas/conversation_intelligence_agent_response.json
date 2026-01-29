@@ -1,0 +1,89 @@
+{
+  "agent_name": "Conversation Intelligence Agent",
+  "agent_id": "697b3b0dbc6eb6293f5525a9",
+  "agent_purpose": "analyzer",
+  "description": "Analyzes customer messages for intent, sentiment, urgency, and missing information with confidence scores",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "intent": "string",
+      "intent_confidence": "number",
+      "sentiment": "string",
+      "sentiment_score": "number",
+      "urgency": "string",
+      "urgency_score": "number",
+      "missing_information": [
+        "string"
+      ],
+      "issue_summary": "string",
+      "classification": "string",
+      "key_entities": [
+        "any"
+      ],
+      "rationale": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "confidence_overall": "number"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "intent": "account_issue",
+      "intent_confidence": 95,
+      "sentiment": "frustrated",
+      "sentiment_score": -85,
+      "urgency": "high",
+      "urgency_score": 90,
+      "missing_information": [
+        "Customer's card number or type",
+        "Date and time of declined transaction",
+        "Location/store details",
+        "Any error message shown at point of sale",
+        "Recent account activity or changes"
+      ],
+      "issue_summary": "Customer's card was unexpectedly declined at a grocery store, preventing them from purchasing food for their family. The customer is very frustrated and embarrassed, as this has not happened before.",
+      "classification": "card_decline_issue",
+      "key_entities": [],
+      "rationale": "The customer explicitly states frustration and embarrassment due to an urgent and unexpected card decline while attempting to make an essential purchase (food for the family). High urgency is indicated by the immediate impact on the ability to buy necessities. Missing information includes card details, transaction specifics, and error messages to resolve the issue efficiently."
+    },
+    "metadata": {
+      "agent_name": "Conversation Intelligence Agent",
+      "timestamp": "2024-06-15T14:23:00Z",
+      "confidence_overall": 97
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-29T10:53:36.829533",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "intent": "account_issue",
+      "intent_confidence": 95,
+      "sentiment": "frustrated",
+      "sentiment_score": -85,
+      "urgency": "high",
+      "urgency_score": 90,
+      "missing_information": [
+        "Customer's card number or type",
+        "Date and time of declined transaction",
+        "Location/store details",
+        "Any error message shown at point of sale",
+        "Recent account activity or changes"
+      ],
+      "issue_summary": "Customer's card was unexpectedly declined at a grocery store, preventing them from purchasing food for their family. The customer is very frustrated and embarrassed, as this has not happened before.",
+      "classification": "card_decline_issue",
+      "key_entities": [],
+      "rationale": "The customer explicitly states frustration and embarrassment due to an urgent and unexpected card decline while attempting to make an essential purchase (food for the family). High urgency is indicated by the immediate impact on the ability to buy necessities. Missing information includes card details, transaction specifics, and error messages to resolve the issue efficiently."
+    },
+    "metadata": {
+      "agent_name": "Conversation Intelligence Agent",
+      "timestamp": "2024-06-15T14:23:00Z",
+      "confidence_overall": 97
+    }
+  },
+  "test_passed": true
+}

@@ -1,0 +1,40 @@
+{
+  "agent_name": "Scope & Account Intelligence Agent",
+  "agent_id": "697b3b2ac03792e039e5cf08",
+  "test_message": "Analyze account 123456789 for payment decline issue. Check risk signals, compliance flags, and account status.",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-01-29T10:53:41.663587",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "scope_decision": "in_scope",
+      "scope_confidence": 95,
+      "resolvability": "resolvable",
+      "account_status": "active",
+      "risk_signals": [
+        {
+          "type": "unusual_activity",
+          "severity": "medium",
+          "description": "Recent payment attempts have been declined, but no pattern of fraud detected."
+        }
+      ],
+      "compliance_flags": [],
+      "account_summary": {
+        "account_age_days": 430,
+        "transaction_history": "Consistent transaction activity with a recent uptick in payment declines over the last week.",
+        "restrictions": []
+      },
+      "authorization_level_required": "tier1",
+      "rationale": "The issue is limited to recent payment declines without evidence of fraud or compliance violations. Account is active and not under special restrictions. Issue likely resolvable within standard support processes.",
+      "recommended_action": "Review declined payment transactions with the customer, confirm payment method validity, and advise on updating payment details or contacting their bank if necessary."
+    },
+    "metadata": {
+      "agent_name": "Scope & Account Intelligence Agent",
+      "timestamp": "2024-06-13T16:32:17Z",
+      "confidence_overall": 96
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"scope_decision\": \"in_scope\",\n    \"scope_confidence\": 95,\n    \"resolvability\": \"resolvable\",\n    \"account_status\": \"active\",\n    \"risk_signals\": [\n      {\n        \"type\": \"unusual_activity\",\n        \"severity\": \"medium\",\n        \"description\": \"Recent payment attempts have been declined, but no pattern of fraud detected.\"\n      }\n    ],\n    \"compliance_flags\": [],\n    \"account_summary\": {\n      \"account_age_days\": 430,\n      \"transaction_history\": \"Consistent transaction activity with a recent uptick in payment declines over the last week.\",\n      \"restrictions\": []\n    },\n    \"authorization_level_required\": \"tier1\",\n    \"rationale\": \"The issue is limited to recent payment declines without evidence of fraud or compliance violations. Account is active and not under special restrictions. Issue likely resolvable within standard support processes.\",\n    \"recommended_action\": \"Review declined payment transactions with the customer, confirm payment method validity, and advise on updating payment details or contacting their bank if necessary.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Scope & Account Intelligence Agent\",\n    \"timestamp\": \"2024-06-13T16:32:17Z\",\n    \"confidence_overall\": 96\n  }\n}"
+}

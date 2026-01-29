@@ -1,0 +1,87 @@
+{
+  "workflow_created": true,
+  "workflow_type": "manager_subagent",
+  "total_agents": 5,
+  "agents": {
+    "manager": {
+      "name": "DBR Co-Pilot Orchestrator",
+      "agent_id": "697b3b9ec03792e039e5cf1c",
+      "type": "Manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_managed_agents": true,
+      "managed_agent_count": 4,
+      "schema_file": "response_schemas/dbr_co_pilot_orchestrator_response.json"
+    },
+    "sub_agents": [
+      {
+        "name": "Conversation Intelligence Agent",
+        "agent_id": "697b3b0dbc6eb6293f5525a9",
+        "type": "Sub-Agent",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "purpose": "Intent, sentiment, and urgency analysis",
+        "schema_file": "response_schemas/conversation_intelligence_agent_response.json"
+      },
+      {
+        "name": "Scope & Account Intelligence Agent",
+        "agent_id": "697b3b2ac03792e039e5cf08",
+        "type": "Sub-Agent",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1,
+        "purpose": "Account analysis and risk detection",
+        "schema_file": "response_schemas/scope_account_intelligence_agent_response.json"
+      },
+      {
+        "name": "Resolution Intelligence Agent",
+        "agent_id": "697b3b49814f1038c098843c",
+        "type": "Sub-Agent",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.4,
+        "top_p": 1,
+        "purpose": "SOP search and response drafting",
+        "has_knowledge_base": true,
+        "rag_id": "697b3afbb8b4bafdd0414a3b",
+        "rag_name": "sopsandconfluencedocumentationru1x",
+        "schema_file": "response_schemas/resolution_intelligence_agent_response.json"
+      },
+      {
+        "name": "Escalation Intelligence Agent",
+        "agent_id": "697b3b6f23e56dc88c201317",
+        "type": "Sub-Agent",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1,
+        "purpose": "Escalation evaluation and ticket creation",
+        "schema_file": "response_schemas/escalation_intelligence_agent_response.json"
+      }
+    ]
+  },
+  "knowledge_bases": [
+    {
+      "name": "SOPs and Confluence Documentation",
+      "rag_id": "697b3afbb8b4bafdd0414a3b",
+      "rag_name": "sopsandconfluencedocumentationru1x",
+      "used_by": "Resolution Intelligence Agent"
+    }
+  ],
+  "workflow_nodes": [
+    "input_node",
+    "orchestrator_manager",
+    "conversation_intelligence",
+    "scope_account_intelligence",
+    "resolution_intelligence",
+    "escalation_intelligence",
+    "output_node"
+  ],
+  "creation_timestamp": "2026-01-29T00:00:00Z",
+  "status": "complete"
+}

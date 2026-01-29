@@ -1,0 +1,221 @@
+{
+  "agent_name": "DBR Co-Pilot Orchestrator",
+  "agent_id": "697b3b9ec03792e039e5cf1c",
+  "agent_purpose": "manager",
+  "description": "Orchestrates all sub-agents, aggregates insights with confidence thresholds, and provides unified recommendations with human-in-the-loop controls",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "conversation_analysis": {
+        "intent": "string",
+        "sentiment": "string",
+        "urgency": "string",
+        "confidence": "number"
+      },
+      "account_analysis": {
+        "scope_decision": "string",
+        "resolvability": "string",
+        "risk_level": "string",
+        "confidence": "number"
+      },
+      "resolution_recommendation": {
+        "drafted_response": "string",
+        "resolution_steps": [
+          "string"
+        ],
+        "sop_references": [
+          "string"
+        ],
+        "confidence": "number",
+        "requires_human_approval": "boolean"
+      },
+      "escalation_assessment": {
+        "escalation_required": "boolean",
+        "priority": "string",
+        "ticket_id": "string",
+        "confidence": "number"
+      },
+      "unified_recommendation": {
+        "recommended_action": "string",
+        "action_confidence": "number",
+        "rationale": "string",
+        "human_review_required": "boolean",
+        "next_steps": [
+          "string"
+        ]
+      },
+      "confidence_thresholds": {
+        "overall_confidence": "number",
+        "threshold_met": "boolean",
+        "low_confidence_areas": [
+          "string"
+        ]
+      },
+      "conversation_state": {
+        "session_id": "string",
+        "turn_count": "number",
+        "context_summary": "string"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "sub_agents_consulted": [
+        "string"
+      ],
+      "processing_time_ms": "number"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "conversation_analysis": {
+        "intent": "transaction_issue",
+        "sentiment": "frustrated",
+        "urgency": "critical",
+        "confidence": 97
+      },
+      "account_analysis": {
+        "scope_decision": "in_scope",
+        "resolvability": "partially_resolvable",
+        "risk_level": "critical",
+        "confidence": 93
+      },
+      "resolution_recommendation": {
+        "drafted_response": "Dear Customer,\n\nWe understand the urgency regarding the recent $5,000 payment decline on your account (123456789). We have prioritized your case and are actively investigating the cause of the decline in accordance with our High-Value Payment Decline Troubleshooting procedures (SOP-001-PAYMENTS, CONF-2024-05).\n\nCommon reasons for payment declines include account restrictions, bank limitations, or transaction security checks. To resolve this swiftly, we are verifying your account status and reviewing the transaction details. If the decline relates to insufficient funds or a bank restriction, please check with your financial institution and ensure there are no holds or daily limits affecting this transaction. If eligible, we can attempt to reprocess your payment immediately or assist you in using an alternative payment method.\n\nYour case is marked as urgent, and we will keep you updated at every step. Please let us know if you receive any notifications from your bank or if you would like to try another payment option right away.\n\nThank you for your patience. We are committed to resolving this matter as quickly as possible.",
+        "resolution_steps": [
+          "Verify account status (123456789) for active status and restrictions (SOP-001-PAYMENTS)",
+          "Check payment gateway for error codes or decline reasons",
+          "Review internal fraud/risk flags and escalate if needed (CONF-2024-05)",
+          "Notify customer if decline is due to holds or limits and provide guidance",
+          "If possible, reprocess payment or advise on alternate methods"
+        ],
+        "sop_references": [
+          "SOP-001-PAYMENTS",
+          "CONF-2024-05"
+        ],
+        "confidence": 94,
+        "requires_human_approval": true
+      },
+      "escalation_assessment": {
+        "escalation_required": true,
+        "priority": "P2",
+        "ticket_id": "PAY-20240607-001",
+        "confidence": 95
+      },
+      "unified_recommendation": {
+        "recommended_action": "escalate",
+        "action_confidence": 95,
+        "rationale": "Escalation is required due to the critical risk flags (compliance, AML/KYC, daily limit breach), high financial impact ($5000), and urgency for a vendor-related payment. The payment cannot be resolved through standard procedures and requires Tier 2 or Payments Ops intervention with documentation and customer communication per SOP.",
+        "human_review_required": true,
+        "next_steps": [
+          "Contact customer to verify identity and gather any required documents for enhanced due diligence.",
+          "Inform customer of escalation and expected resolution timeframe.",
+          "Urgently route case and all collected information to Tier 2 Payments Operations using ticket PAY-20240607-001.",
+          "Monitor for compliance team updates and maintain communication with the customer."
+        ]
+      },
+      "confidence_thresholds": {
+        "overall_confidence": 95,
+        "threshold_met": true,
+        "low_confidence_areas": [
+          "Partial resolvability pending compliance review and document collection"
+        ]
+      },
+      "conversation_state": {
+        "session_id": "session-placeholder-001",
+        "turn_count": 1,
+        "context_summary": "Customer's $5000 urgent payment was declined for account 123456789. Critical transactional and compliance flags; escalation initiated for resolution."
+      }
+    },
+    "metadata": {
+      "agent_name": "DBR Co-Pilot Orchestrator",
+      "timestamp": "2024-06-15T13:01:00Z",
+      "sub_agents_consulted": [
+        "Conversation Intelligence Agent",
+        "Scope & Account Intelligence Agent",
+        "Resolution Intelligence Agent",
+        "Escalation Intelligence Agent"
+      ],
+      "processing_time_ms": 4276
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-29T10:53:32.668737",
+  "test_message_used": "Process this request and coordinate sub-agents",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "conversation_analysis": {
+        "intent": "transaction_issue",
+        "sentiment": "frustrated",
+        "urgency": "critical",
+        "confidence": 97
+      },
+      "account_analysis": {
+        "scope_decision": "in_scope",
+        "resolvability": "partially_resolvable",
+        "risk_level": "critical",
+        "confidence": 93
+      },
+      "resolution_recommendation": {
+        "drafted_response": "Dear Customer,\n\nWe understand the urgency regarding the recent $5,000 payment decline on your account (123456789). We have prioritized your case and are actively investigating the cause of the decline in accordance with our High-Value Payment Decline Troubleshooting procedures (SOP-001-PAYMENTS, CONF-2024-05).\n\nCommon reasons for payment declines include account restrictions, bank limitations, or transaction security checks. To resolve this swiftly, we are verifying your account status and reviewing the transaction details. If the decline relates to insufficient funds or a bank restriction, please check with your financial institution and ensure there are no holds or daily limits affecting this transaction. If eligible, we can attempt to reprocess your payment immediately or assist you in using an alternative payment method.\n\nYour case is marked as urgent, and we will keep you updated at every step. Please let us know if you receive any notifications from your bank or if you would like to try another payment option right away.\n\nThank you for your patience. We are committed to resolving this matter as quickly as possible.",
+        "resolution_steps": [
+          "Verify account status (123456789) for active status and restrictions (SOP-001-PAYMENTS)",
+          "Check payment gateway for error codes or decline reasons",
+          "Review internal fraud/risk flags and escalate if needed (CONF-2024-05)",
+          "Notify customer if decline is due to holds or limits and provide guidance",
+          "If possible, reprocess payment or advise on alternate methods"
+        ],
+        "sop_references": [
+          "SOP-001-PAYMENTS",
+          "CONF-2024-05"
+        ],
+        "confidence": 94,
+        "requires_human_approval": true
+      },
+      "escalation_assessment": {
+        "escalation_required": true,
+        "priority": "P2",
+        "ticket_id": "PAY-20240607-001",
+        "confidence": 95
+      },
+      "unified_recommendation": {
+        "recommended_action": "escalate",
+        "action_confidence": 95,
+        "rationale": "Escalation is required due to the critical risk flags (compliance, AML/KYC, daily limit breach), high financial impact ($5000), and urgency for a vendor-related payment. The payment cannot be resolved through standard procedures and requires Tier 2 or Payments Ops intervention with documentation and customer communication per SOP.",
+        "human_review_required": true,
+        "next_steps": [
+          "Contact customer to verify identity and gather any required documents for enhanced due diligence.",
+          "Inform customer of escalation and expected resolution timeframe.",
+          "Urgently route case and all collected information to Tier 2 Payments Operations using ticket PAY-20240607-001.",
+          "Monitor for compliance team updates and maintain communication with the customer."
+        ]
+      },
+      "confidence_thresholds": {
+        "overall_confidence": 95,
+        "threshold_met": true,
+        "low_confidence_areas": [
+          "Partial resolvability pending compliance review and document collection"
+        ]
+      },
+      "conversation_state": {
+        "session_id": "session-placeholder-001",
+        "turn_count": 1,
+        "context_summary": "Customer's $5000 urgent payment was declined for account 123456789. Critical transactional and compliance flags; escalation initiated for resolution."
+      }
+    },
+    "metadata": {
+      "agent_name": "DBR Co-Pilot Orchestrator",
+      "timestamp": "2024-06-15T13:01:00Z",
+      "sub_agents_consulted": [
+        "Conversation Intelligence Agent",
+        "Scope & Account Intelligence Agent",
+        "Resolution Intelligence Agent",
+        "Escalation Intelligence Agent"
+      ],
+      "processing_time_ms": 4276
+    }
+  },
+  "test_passed": true
+}

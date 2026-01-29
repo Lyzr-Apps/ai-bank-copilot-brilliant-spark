@@ -1,0 +1,84 @@
+{
+  "agent_name": "Resolution Intelligence Agent",
+  "agent_id": "697b3b49814f1038c098843c",
+  "test_message": "Customer has payment decline issue. Search SOPs for relevant playbooks and draft a response explaining common causes and resolution steps.",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-01-29T10:53:55.475338",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "relevant_playbooks": [
+        {
+          "playbook_name": "Payment Decline Troubleshooting SOP",
+          "relevance_score": "93",
+          "sop_reference": "SOP-104"
+        },
+        {
+          "playbook_name": "Customer Billing Issue Resolution Guide",
+          "relevance_score": "89",
+          "sop_reference": "SOP-119"
+        }
+      ],
+      "resolution_steps": [
+        {
+          "step_number": "1",
+          "action": "Verify the payment details entered by the customer (card number, expiry date, CVV) are correct.",
+          "sop_source": "SOP-104",
+          "estimated_time": "2 minutes"
+        },
+        {
+          "step_number": "2",
+          "action": "Check if the card issuer has blocked the transaction or flagged it as suspicious. Advise the customer to contact their bank if needed.",
+          "sop_source": "SOP-104",
+          "estimated_time": "5-10 minutes (customer dependent)"
+        },
+        {
+          "step_number": "3",
+          "action": "Confirm there are sufficient funds or available credit in the payment account.",
+          "sop_source": "SOP-119",
+          "estimated_time": "2 minutes"
+        },
+        {
+          "step_number": "4",
+          "action": "Verify that the payment method is supported and not expired or deactivated.",
+          "sop_source": "SOP-119",
+          "estimated_time": "2 minutes"
+        },
+        {
+          "step_number": "5",
+          "action": "If the issue persists, suggest trying an alternative payment method or reattempting the payment after a short wait.",
+          "sop_source": "SOP-104",
+          "estimated_time": "1-5 minutes"
+        }
+      ],
+      "drafted_response": "Thank you for reaching out regarding your recent payment decline. This is a common issue that can often be resolved by taking a few steps:\n\n1. Please double-check that your card details (number, expiration date, and CVV) were entered correctly.\n2. Occasionally, banks or card issuers may block a transaction if they detect unusual activity. We recommend contacting your bank to confirm if there are any restrictions or flags on your account.\n3. Ensure that there are sufficient funds or credit available in your payment account.\n4. Verify that your card or payment method is valid, not expired, and supported by our system.\n5. If these steps do not resolve the issue, try reattempting the payment or use a different payment method.\n\nIf you continue to experience difficulties, please let us know so we can further assist you.\n\nFor your reference, these steps are outlined in our Payment Decline Troubleshooting SOP (SOP-104) and Customer Billing Issue Resolution Guide (SOP-119).",
+      "response_confidence": 93,
+      "sop_references_used": [
+        "SOP-104",
+        "SOP-119"
+      ],
+      "alternative_approaches": [
+        {
+          "approach": "Escalate the issue to the billing support team for manual investigation",
+          "when_to_use": "Use if all initial troubleshooting steps fail or the card is repeatedly declined with no clear reason."
+        },
+        {
+          "approach": "Ask the customer for a different payment method or transaction channel",
+          "when_to_use": "Use if the original payment method remains problematic or is unsupported in the customer\u2019s region."
+        }
+      ],
+      "compliance_notes": "Do not request or record sensitive payment details (full card number, CVV) in email or chat communications; always direct customers to secure forms or systems. Ensure PCI DSS compliance guidelines are observed.",
+      "rationale": "These steps address the most common causes of payment declines based on SOPs and provide clear, customer-friendly troubleshooting guidelines while allowing for escalation if necessary.",
+      "requires_approval": false
+    },
+    "metadata": {
+      "agent_name": "Resolution Intelligence Agent",
+      "timestamp": "2024-06-09T01:41:57Z",
+      "confidence_overall": 93,
+      "sources_searched": 20
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"relevant_playbooks\": [\n      {\n        \"playbook_name\": \"Payment Decline Troubleshooting SOP\",\n        \"relevance_score\": \"93\",\n        \"sop_reference\": \"SOP-104\"\n      },\n      {\n        \"playbook_name\": \"Customer Billing Issue Resolution Guide\",\n        \"relevance_score\": \"89\",\n        \"sop_reference\": \"SOP-119\"\n      }\n    ],\n    \"resolution_steps\": [\n      {\n        \"step_number\": \"1\",\n        \"action\": \"Verify the payment details entered by the customer (card number, expiry date, CVV) are correct.\",\n        \"sop_source\": \"SOP-104\",\n        \"estimated_time\": \"2 minutes\"\n      },\n      {\n        \"step_number\": \"2\",\n        \"action\": \"Check if the card issuer has blocked the transaction or flagged it as suspicious. Advise the customer to contact their bank if needed.\",\n        \"sop_source\": \"SOP-104\",\n        \"estimated_time\": \"5-10 minutes (customer dependent)\"\n      },\n      {\n        \"step_number\": \"3\",\n        \"action\": \"Confirm there are sufficient funds or available credit in the payment account.\",\n        \"sop_source\": \"SOP-119\",\n        \"estimated_time\": \"2 minutes\"\n      },\n      {\n        \"step_number\": \"4\",\n        \"action\": \"Verify that the payment method is supported and not expired or deactivated.\",\n        \"sop_source\": \"SOP-119\",\n        \"estimated_time\": \"2 minutes\"\n      },\n      {\n        \"step_number\": \"5\",\n        \"action\": \"If the issue persists, suggest trying an alternative payment method or reattempting the payment after a short wait.\",\n        \"sop_source\": \"SOP-104\",\n        \"estimated_time\": \"1-5 minutes\"\n      }\n    ],\n    \"drafted_response\": \"Thank you for reaching out regarding your recent payment decline. This is a common issue that can often be resolved by taking a few steps:\\n\\n1. Please double-check that your card details (number, expiration date, and CVV) were entered correctly.\\n2. Occasionally, banks or card issuers may block a transaction if they detect unusual activity. We recommend contacting your bank to confirm if there are any restrictions or flags on your account.\\n3. Ensure that there are sufficient funds or credit available in your payment account.\\n4. Verify that your card or payment method is valid, not expired, and supported by our system.\\n5. If these steps do not resolve the issue, try reattempting the payment or use a different payment method.\\n\\nIf you continue to experience difficulties, please let us know so we can further assist you.\\n\\nFor your reference, these steps are outlined in our Payment Decline Troubleshooting SOP (SOP-104) and Customer Billing Issue Resolution Guide (SOP-119).\",\n    \"response_confidence\": 93,\n    \"sop_references_used\": [\n      \"SOP-104\",\n      \"SOP-119\"\n    ],\n    \"alternative_approaches\": [\n      {\n        \"approach\": \"Escalate the issue to the billing support team for manual investigation\",\n        \"when_to_use\": \"Use if all initial troubleshooting steps fail or the card is repeatedly declined with no clear reason.\"\n      },\n      {\n        \"approach\": \"Ask the customer for a different payment method or transaction channel\",\n        \"when_to_use\": \"Use if the original payment method remains problematic or is unsupported in the customer\u2019s region.\"\n      }\n    ],\n    \"compliance_notes\": \"Do not request or record sensitive payment details (full card number, CVV) in email or chat communications; always direct customers to secure forms or systems. Ensure PCI DSS compliance guidelines are observed.\",\n    \"rationale\": \"These steps address the most common causes of payment declines based on SOPs and provide clear, customer-friendly troubleshooting guidelines while allowing for escalation if necessary.\",\n    \"requires_approval\": false\n  },\n  \"metadata\": {\n    \"agent_name\": \"Resolution Intelligence Agent\",\n    \"timestamp\": \"2024-06-09T01:41:57Z\",\n    \"confidence_overall\": 93,\n    \"sources_searched\": 20\n  }\n}"
+}
